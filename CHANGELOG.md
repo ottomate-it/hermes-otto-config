@@ -9,18 +9,7 @@ and this project intends to follow [Semantic Versioning](https://semver.org/spec
 
 ### Changed
 
-- Fixed GitHub rendering of the README badges and tables: inline markdown
-  badges and GitHub-flavored tables in the README and docs.
-- Expanded the command-line reference with plain-language option descriptions,
-  a module table (what each module does and why it matters), examples, and a
-  newcomer glossary; `otto.sh --help` now summarizes the modules too.
-- Rewrote "Why this exists" in a plainer, lighter voice, spelling out that the
-  tool is a best-effort baseline (not comprehensive or production-ready).
-- Replaced standalone "Otto" references with "Hermes Otto Config".
-- Added colored text to the README that survives GitHub rendering: the shell
-  examples are drawn as terminal-style code panels (pastel palette, light grey
-  comments, colored commands, flags, paths, strings, variables and operators).
-- Added an ASCII module pipeline and a terminal prompt line to the banner.
+- `otto.sh --help` now lists each module with a one-line summary.
 
 ## [0.1.0] - 2026-12-26
 
