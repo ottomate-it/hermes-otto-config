@@ -11,13 +11,12 @@
 # --- retro-terminal-green palette (matches ottomateit.com simple_site) ---------
 _otto_palette() {
   if [ "$NO_COLOR" = "1" ] || [ ! -t 1 ]; then
-    OTTO_G="" OTTO_D="" OTTO_A="" OTTO_R="" OTTO_W="" OTTO_X=""
+    OTTO_G="" OTTO_D="" OTTO_A="" OTTO_R="" OTTO_X=""
   else
     OTTO_G=$'\033[38;2;0;255;65m'    # #00ff41 phosphor green
     OTTO_D=$'\033[38;2;0;122;32m'    # #007a20 dim green
     OTTO_A=$'\033[38;2;255;176;0m'   # #ffb000 amber
     OTTO_R=$'\033[38;2;255;51;85m'   # #ff3355 red
-    OTTO_W=$'\033[38;2;245;245;245m' # #f5f5f5 text
     OTTO_X=$'\033[0m'
   fi
 }

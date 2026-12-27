@@ -4,17 +4,18 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export NO_COLOR=1 OTTO_NO_BANNER=1
-export OTTO_BACKUP_ROOT="$(mktemp -d)"
+OTTO_BACKUP_ROOT="$(mktemp -d)"
+export OTTO_BACKUP_ROOT
 TEST_TMP="$(mktemp -d)"
 trap 'rm -rf "$TEST_TMP" "$OTTO_BACKUP_ROOT"' EXIT
 
 PASS=0; FAIL=0; FAILED_NAMES=()
 pass() { PASS=$((PASS+1)); printf 'ok   %s\n' "$1"; }
 fail() { FAIL=$((FAIL+1)); FAILED_NAMES+=("$1"); printf 'FAIL %s — %s\n' "$1" "${2:-}" >&2; }
-assert_eq() { [ "$2" = "$3" ] && pass "$1" || fail "$1" "expected [$2] got [$3]"; }
-assert_true() { local name="$1"; shift; ( "$@" ) >/dev/null 2>&1 && pass "$name" || fail "$name" "command failed: $*"; }
-assert_false() { local name="$1"; shift; ( "$@" ) >/dev/null 2>&1 && fail "$name" "expected failure: $*" || pass "$name"; }
-assert_file_contains() { grep -qF "$3" "$2" && pass "$1" || fail "$1" "$2 missing [$3]"; }
+assert_eq() { if [ "$2" = "$3" ]; then pass "$1"; else fail "$1" "expected [$2] got [$3]"; fi; }
+assert_true() { local name="$1"; shift; if ( "$@" ) >/dev/null 2>&1; then pass "$name"; else fail "$name" "command failed: $*"; fi; }
+assert_false() { local name="$1"; shift; if ( "$@" ) >/dev/null 2>&1; then fail "$name" "expected failure: $*"; else pass "$name"; fi; }
+assert_file_contains() { if grep -qF "$3" "$2"; then pass "$1"; else fail "$1" "$2 missing [$3]"; fi; }
 
 # shellcheck source=lib/common.sh
 source "$ROOT/lib/common.sh"
@@ -83,8 +84,10 @@ V="$(bash "$ROOT/otto.sh" --version)"
 assert_file_contains "version string reported" <(printf '%s' "$V") "$OTTO_VERSION"
 
 # --- 6. regression checks from code review -------------------------------------
+# shellcheck disable=SC2016  # literal $bin match, not an expansion
 assert_file_contains "fallback unit uses 'gateway run'" "$ROOT/lib/hermes.sh" 'ExecStart=$bin gateway run'
 assert_false "no unprivileged system-scope restart" grep -q 'run_as .* gateway restart --system' "$ROOT/lib/webapp.sh"
+# shellcheck disable=SC2016  # literal $bin in the grep pattern
 _auth_line="$(grep -n '_webapp_nous_auth "\$bin"' "$ROOT/lib/webapp.sh" | tail -1 | cut -d: -f1)"
 _reg_line="$(grep -n 'webapp register --public-url' "$ROOT/lib/webapp.sh" | head -1 | cut -d: -f1)"
 if [ -n "$_auth_line" ] && [ -n "$_reg_line" ] && [ "$_auth_line" -lt "$_reg_line" ]; then

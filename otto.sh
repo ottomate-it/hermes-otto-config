@@ -35,6 +35,10 @@ ONLY_MODULES=()
 EXTRA_READWRITE_PATHS=""
 OTTO_CONFIG_FILE=""
 
+# These variables are the CLI-to-module interface; sourced modules read them.
+export OTTO_PUBLIC_URL OTTO_IMPORT_BACKUP OTTO_ADMIN_USER OTTO_SSH_KEY OTTO_SSH_KEY_FILE
+export OTTO_HERMES_USER OTTO_HERMES_HOME OTTO_WEBAPP OTTO_DOCKER EXTRA_READWRITE_PATHS OTTO_CONFIG_FILE
+
 # Pre-scan for --config: config files load FIRST so explicit CLI flags always win.
 # Config files are trusted shell code (they are sourced, not parsed as data).
 for ((i = 1; i <= $#; i++)); do

@@ -146,7 +146,8 @@ _hermes_install_cli() {
 # --- 3. HERMES_HOME permissions ------------------------------------------------
 
 _hermes_secure_home() {
-  local owner="$OTTO_HERMES_USER:$(_hermes_group)"
+  local owner
+  owner="$OTTO_HERMES_USER:$(_hermes_group)"
   step "HERMES_HOME permissions: $OTTO_HERMES_HOME"
   ensure_dir "$OTTO_HERMES_HOME" 700 "$owner"
   if [ -f "$OTTO_HERMES_HOME/.env" ]; then

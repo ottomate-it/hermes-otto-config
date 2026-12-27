@@ -62,6 +62,9 @@ detect_distro() {
   [ -f /proc/net/if_inet6 ] && IPV6_PRESENT=1
 
   ok "Detected ${DISTRO_PRETTY:-$DISTRO_ID $DISTRO_VERSION_ID} — family=$DISTRO_FAMILY pkg=$PKG_MGR"
+  # Distro facts are consumed by the sourced hardening/hermes modules.
+  export DISTRO_ID DISTRO_VERSION_ID DISTRO_ID_LIKE DISTRO_PRETTY DISTRO_FAMILY
+  export PKG_MGR PKG_INSTALL PKG_UPDATE PKG_QUERY AUTOUPDATE_PKG FIREWALL_PKG SSH_SERVICE NEEDS_EPEL IPV6_PRESENT
 }
 
 pkg_install() {  # pkg_install PKG [PKG...]

@@ -299,17 +299,6 @@ _otto_harden_system_impl() {
 }
 
 harden_system() {
-  if [ "$DRY_RUN" = 1 ]; then
-    # common.sh's backup_path writes MANIFEST.txt even in dry-run mode. Override
-    # only in this subshell so every write helper remains side-effect free.
-    (
-      backup_path() {
-        [ -e "$1" ] || return 0
-        printf '%s[dry ]%s back up %s\n' "$OTTO_A" "$OTTO_X" "$1"
-      }
-      _otto_harden_system_impl
-    )
-  else
-    _otto_harden_system_impl
-  fi
+  # backup_path in common.sh is dry-run safe itself (no writes, no MANIFEST).
+  _otto_harden_system_impl
 }
