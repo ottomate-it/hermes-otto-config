@@ -223,12 +223,10 @@ If SSH fails, test it independently before troubleshooting the tunnel.
 The optional OpenAI-compatible API server used by Open WebUI is not part of app
 pairing and is disabled by default.
 
-+---------------------+----------------+--------------------------------------+
-| LISTENER            | DEFAULT BIND   | PURPOSE                              |
-+---------------------+----------------+--------------------------------------+
-| Webapp              | 127.0.0.1:9120 | Mobile, Desktop, browser workspace.  |
-| API server          | 127.0.0.1:8642 | OpenAI-compatible API (Open WebUI).  |
-+---------------------+----------------+--------------------------------------+
+| Listener | Default bind | Purpose |
+| --- | --- | --- |
+| Webapp | `127.0.0.1:9120` | Mobile, Desktop, browser workspace. |
+| API server | `127.0.0.1:8642` | OpenAI-compatible API (Open WebUI). |
 
 Enabling the API server requires separate Hermes API-server configuration and
 its own authentication and TLS decisions. Pairing a phone to 8642, forwarding a

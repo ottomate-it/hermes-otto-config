@@ -9,16 +9,14 @@ should make the tool recognizable without making security output harder to read.
 These tokens match the owner's site palette and the RGB values in
 `lib/common.sh`.
 
-+----------------+----------+-----------------------------------------------+
-| TOKEN          | HEX      | USE                                           |
-+----------------+----------+-----------------------------------------------+
-| Primary green  | #00ff41  | Banner, success, key accents, active states.  |
-| Dim green      | #007a20  | Secondary labels, timestamps, quiet borders.  |
-| Background     | #0a0a0a  | Web examples and terminal-style surfaces.     |
-| Amber          | #ffb000  | Warnings and dry-run actions.                 |
-| Red            | #ff3355  | Failures and destructive-action warnings.     |
-| Text           | #f5f5f5  | Primary light text on dark surfaces.          |
-+----------------+----------+-----------------------------------------------+
+| Token | HEX | Use |
+| --- | --- | --- |
+| Primary green | `#00ff41` | Banner, success, key accents, active states. |
+| Dim green | `#007a20` | Secondary labels, timestamps, quiet borders. |
+| Background | `#0a0a0a` | Web examples and terminal-style surfaces. |
+| Amber | `#ffb000` | Warnings and dry-run actions. |
+| Red | `#ff3355` | Failures and destructive-action warnings. |
+| Text | `#f5f5f5` | Primary light text on dark surfaces. |
 
 Use primary green for meaning as well as decoration. Long prose remains in the
 text color; dim green is for secondary information, not dense paragraphs. Amber
@@ -30,7 +28,8 @@ text interfaces. The CLI does not repaint the user's terminal background.
 
 ## Terminal usage
 
-- Use ASCII for banners, tables, flow diagrams, and separators.
+- CLI output uses ASCII for banners, tables, flow diagrams, and separators.
+- Markdown documentation uses standard GitHub tables and keeps ASCII art for banners and code blocks.
 - Keep output aligned and concise; color must never be required to understand a
   result.
 - `NO_COLOR=1` disables color. Non-interactive standard output also disables

@@ -216,12 +216,10 @@ reproduction, coordinate a fix, and disclose without exposing users prematurely.
 
 Security fixes target the newest patch in the current release line.
 
-+---------------------+-------------------------------------------------------+
-| VERSION             | SUPPORT STATUS                                        |
-+---------------------+-------------------------------------------------------+
-| 0.1.x, latest patch | Supported; upgrade when a newer patch is released.    |
-| Older 0.1.x patches | Unsupported; update to the latest patch first.        |
-| Unreleased branches | Not supported for production security updates.        |
-+---------------------+-------------------------------------------------------+
+| Version | Support status |
+| --- | --- |
+| 0.1.x, latest patch | Supported; upgrade when a newer patch is released. |
+| Older 0.1.x patches | Unsupported; update to the latest patch first. |
+| Unreleased branches | Not supported for production security updates. |
 
 Only 0.1.0 exists at initial publication, so it is the initial supported target.

@@ -43,18 +43,16 @@ Files under `tests/fixtures/` are small `os-release` samples passed directly to
 `detect_distro`. Assertions verify the detected ID, family, package manager,
 automatic-update package, firewall package, SSH service name, and EPEL decision.
 
-+------------------------------+----------+---------+-----------------+------+
-| FIXTURE                      | FAMILY   | PACKAGE | FIREWALL        | EPEL |
-+------------------------------+----------+---------+-----------------+------+
-| os-release-ubuntu-2604       | debian   | apt-get | ufw             | No   |
-| os-release-ubuntu-2404       | debian   | apt-get | ufw             | No   |
-| os-release-debian-13         | debian   | apt-get | ufw             | No   |
-| os-release-debian-12         | debian   | apt-get | ufw             | No   |
-| os-release-rocky-9           | rhel     | dnf     | firewalld       | Yes  |
-| os-release-alma-10           | rhel     | dnf     | firewalld       | Yes  |
-| os-release-fedora-42         | rhel     | dnf     | firewalld       | No   |
-| os-release-arch              | rejected | n/a     | n/a             | n/a  |
-+------------------------------+----------+---------+-----------------+------+
+| Fixture | Family | Package | Firewall | EPEL |
+| --- | --- | --- | --- | --- |
+| `os-release-ubuntu-2604` | debian | apt-get | ufw | No |
+| `os-release-ubuntu-2404` | debian | apt-get | ufw | No |
+| `os-release-debian-13` | debian | apt-get | ufw | No |
+| `os-release-debian-12` | debian | apt-get | ufw | No |
+| `os-release-rocky-9` | rhel | dnf | firewalld | Yes |
+| `os-release-alma-10` | rhel | dnf | firewalld | Yes |
+| `os-release-fedora-42` | rhel | dnf | firewalld | No |
+| `os-release-arch` | rejected | n/a | n/a | n/a |
 
 The Arch fixture asserts an unsupported distribution is rejected rather than
 silently selecting a package manager.
@@ -86,18 +84,16 @@ The **test** job uses a fail-slower container matrix (`fail-fast: false`) and ru
 `bash tests/run_tests.sh` in each image after installing the OpenSSH client test
 dependency:
 
-+--------------------------------------+
-| CONTAINER IMAGE                      |
-+--------------------------------------+
-| ubuntu:22.04                         |
-| ubuntu:24.04                         |
-| ubuntu:26.04                         |
-| debian:12                            |
-| debian:13                            |
-| rockylinux:9                         |
-| almalinux:10                         |
-| fedora:latest                        |
-+--------------------------------------+
+| Container image |
+| --- |
+| `ubuntu:22.04` |
+| `ubuntu:24.04` |
+| `ubuntu:26.04` |
+| `debian:12` |
+| `debian:13` |
+| `rockylinux:9` |
+| `almalinux:10` |
+| `fedora:latest` |
 
 The images exercise shell and userland differences across distro families. They
 do **not** boot full systems, exercise systemd hardening, prove firewall behavior,

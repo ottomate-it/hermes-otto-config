@@ -15,15 +15,11 @@
 A distro-aware Bash bootstrapper that hardens a Linux server and installs Hermes
 Agent as a sandboxed systemd service.
 
-<a href="https://github.com/ottomate-it/hermes-otto-config/actions/workflows/ci.yml">
-<img
-alt="CI"
-src="https://img.shields.io/github/actions/workflow/status/ottomate-it/hermes-otto-config/ci.yml?style=for-the-badge">
-</a>
+[![CI](https://img.shields.io/github/actions/workflow/status/ottomate-it/hermes-otto-config/ci.yml?style=for-the-badge&label=build)](https://github.com/ottomate-it/hermes-otto-config/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-00ff41?style=for-the-badge)](LICENSE)
-[![Bash >=4.4][badge-bash]](CONTRIBUTING.md#style-rules)
-[![ShellCheck clean][badge-shellcheck]](.github/workflows/ci.yml)
-[![Platforms][badge-platforms]](#distro-support)
+[![Bash >=4.4](https://img.shields.io/badge/bash-%3E%3D4.4-00ff41?style=for-the-badge&logo=gnu-bash&logoColor=white)](CONTRIBUTING.md#style-rules)
+[![ShellCheck clean](https://img.shields.io/badge/shellcheck-clean-00ff41?style=for-the-badge)](.github/workflows/ci.yml)
+[![Platforms](https://img.shields.io/badge/linux-distros-00ff41?style=for-the-badge&logo=linux&logoColor=white)](#distro-support)
 
 ## Why this exists
 
@@ -120,45 +116,41 @@ Keep local configuration and secrets out of version control. See
 sudo bash otto.sh [options]
 ```
 
-+----------------------------+-----------------------------------------------+
-| FLAG                       | PURPOSE                                       |
-+----------------------------+-----------------------------------------------+
-| -y, --yes                  | Accept defaults; skip confirmation prompts.   |
-| -n, --dry-run              | Print actions without changing the host.      |
-| --config FILE              | Source shell-style default values.            |
-| --only MODULE[,..]         | Run only the named modules.                   |
-| --skip MODULE[,..]         | Skip the named modules.                       |
-| --public-url URL           | Set the public HTTPS Webapp URL.              |
-| --import-backup PATH       | Import a directory or supported archive.      |
-| --admin-user NAME          | Use a sudo user; disable root SSH login.      |
-| --ssh-key KEY              | Authorize a validated SSH public key.         |
-| --ssh-key-file PATH        | Read an SSH public key from a file.           |
-| --site-root PATH           | Add a writable sandbox path; repeatable.      |
-| --hermes-user NAME         | Set service account; default: hermes.         |
-| --hermes-home DIR          | Default: /opt/hermes/.hermes.                 |
-| --no-webapp                | Skip Webapp and tunnel setup.                 |
-| --docker                   | Allow Docker access; root-equivalent.         |
-| --no-banner                | Suppress the ASCII banner.                    |
-| --debug                    | Enable verbose internal logging.              |
-| --version                  | Print the version and exit.                   |
-| -h, --help                 | Print command help and exit.                  |
-+----------------------------+-----------------------------------------------+
+| Flag | Purpose |
+| --- | --- |
+| `-y`, `--yes` | Accept defaults; skip confirmation prompts. |
+| `-n`, `--dry-run` | Print actions without changing the host. |
+| `--config FILE` | Source shell-style default values. |
+| `--only MODULE[,..]` | Run only the named modules. |
+| `--skip MODULE[,..]` | Skip the named modules. |
+| `--public-url URL` | Set the public HTTPS Webapp URL. |
+| `--import-backup PATH` | Import a directory or supported archive. |
+| `--admin-user NAME` | Use a sudo user; disable root SSH login. |
+| `--ssh-key KEY` | Authorize a validated SSH public key. |
+| `--ssh-key-file PATH` | Read an SSH public key from a file. |
+| `--site-root PATH` | Add a writable sandbox path; repeatable. |
+| `--hermes-user NAME` | Set service account; default: `hermes`. |
+| `--hermes-home DIR` | Default: `/opt/hermes/.hermes`. |
+| `--no-webapp` | Skip Webapp and tunnel setup. |
+| `--docker` | Allow Docker access; root-equivalent. |
+| `--no-banner` | Suppress the ASCII banner. |
+| `--debug` | Enable verbose internal logging. |
+| `--version` | Print the version and exit. |
+| `-h`, `--help` | Print command help and exit. |
 
 Module names accepted by `--only` and `--skip` are `audit`, `deps`, `harden`,
 `hermes`, `webapp`, `import`, and `verify`.
 
 ## Distro support
 
-+----------------------------+---------+-----------+---------------------+------+
-| DISTRIBUTION               | PACKAGE | FIREWALL  | AUTOMATIC UPDATES   | EPEL |
-+----------------------------+---------+-----------+---------------------+------+
-| Debian 12+                 | apt-get | ufw       | unattended-upgrades | No   |
-| Ubuntu 22.04+              | apt-get | ufw       | unattended-upgrades | No   |
-| RHEL 9+                    | dnf     | firewalld | dnf-automatic       | Yes  |
-| AlmaLinux 9+               | dnf     | firewalld | dnf-automatic       | Yes  |
-| Rocky Linux 9+             | dnf     | firewalld | dnf-automatic       | Yes  |
-| Fedora 40+                 | dnf     | firewalld | dnf-automatic       | No   |
-+----------------------------+---------+-----------+---------------------+------+
+| Distribution | Package | Firewall | Automatic updates | EPEL |
+| --- | --- | --- | --- | --- |
+| Debian 12+ | `apt-get` | `ufw` | `unattended-upgrades` | No |
+| Ubuntu 22.04+ | `apt-get` | `ufw` | `unattended-upgrades` | No |
+| RHEL 9+ | `dnf` | `firewalld` | `dnf-automatic` | Yes |
+| AlmaLinux 9+ | `dnf` | `firewalld` | `dnf-automatic` | Yes |
+| Rocky Linux 9+ | `dnf` | `firewalld` | `dnf-automatic` | Yes |
+| Fedora 40+ | `dnf` | `firewalld` | `dnf-automatic` | No |
 
 The code also recognizes CentOS and Rocky-compatible `ID` values. Support means
 an explicit detection path and test fixture; it does not turn the fixture suite
@@ -311,7 +303,3 @@ as root, and test on a host you can recover through a console.
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Chris Williams /
 Ottomated IT.
-
-[badge-bash]: https://img.shields.io/badge/bash-%3E%3D4.4-00ff41?style=for-the-badge&logo=gnu-bash&logoColor=white
-[badge-shellcheck]: https://img.shields.io/badge/shellcheck-clean-00ff41?style=for-the-badge
-[badge-platforms]: https://img.shields.io/badge/linux-distros-00ff41?style=for-the-badge&logo=linux&logoColor=white

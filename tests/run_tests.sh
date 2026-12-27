@@ -103,5 +103,12 @@ assert_file_contains "sandbox declares explicit-allow capabilities" "$ROOT/lib/h
 assert_file_contains "sandbox uses strict ProtectSystem" "$ROOT/lib/hermes.sh" 'ProtectSystem=strict'
 assert_file_contains "address families include AF_NETLINK" "$ROOT/lib/hermes.sh" 'AF_NETLINK'
 
+# --- 7. documentation rendering guards -----------------------------------------
+assert_false "README uses markdown badges, not raw HTML anchors" grep -q '^<a href=' "$ROOT/README.md"
+assert_eq "README has five inline badges" 5 "$(grep -c '^\[!\[' "$ROOT/README.md")"
+assert_file_contains "README has a markdown CLI table" "$ROOT/README.md" '| Flag | Purpose |'
+assert_file_contains "README has a markdown distro table" "$ROOT/README.md" '| Distribution | Package | Firewall | Automatic updates | EPEL |'
+assert_false "no unfenced ASCII tables remain in docs" grep -q '^+---' "$ROOT/README.md" "$ROOT"/docs/*.md
+
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ] || { printf 'Failed: %s\n' "${FAILED_NAMES[*]}" >&2; exit 1; }
