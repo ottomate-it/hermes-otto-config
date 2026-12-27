@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+*.swp
+*~
+
+# Local config and secrets — never commit these
+.env
+.env.*
+!.env.example
+otto-local.conf
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Backups and scratch
+backups/
+*.tar.gz
+*.tgz
+*.zip
+tmp/
+*.log

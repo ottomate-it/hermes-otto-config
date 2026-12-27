@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ShellCheck and Bash syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+
+      - name: Check Bash syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s globstar nullglob
+          files=(**/*.sh)
+          if (( ${#files[@]} == 0 )); then
+            printf 'No Bash files found.\n' >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            bash -n "$file"
+          done
+
+      - name: Run ShellCheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s globstar nullglob
+          files=(**/*.sh)
+          shellcheck "${files[@]}"
+
+  test:
+    name: Tests (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - ubuntu:22.04
+          - ubuntu:24.04
+          - ubuntu:26.04
+          - debian:12
+          - debian:13
+          - rockylinux:9
+          - almalinux:10
+          - fedora:latest
+    container: ${{ matrix.image }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v apt-get >/dev/null 2>&1; then
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install --yes --no-install-recommends bash openssh-client
+          elif command -v dnf >/dev/null 2>&1; then
+            dnf install --assumeyes bash openssh-clients
+          else
+            printf 'Unsupported package manager in %s\n' '${{ matrix.image }}' >&2
+            exit 1
+          fi
+
+      - name: Run Bash test suite
+        shell: bash
+        run: bash tests/run_tests.sh
