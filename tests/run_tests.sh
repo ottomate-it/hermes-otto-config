@@ -108,13 +108,32 @@ assert_false "README uses markdown badges, not raw HTML anchors" grep -q '^<a hr
 assert_eq "README has five inline badges" 5 "$(grep -c '^\[!\[' "$ROOT/README.md")"
 assert_file_contains "README has a markdown options table" "$ROOT/README.md" '| Option | What it does |'
 assert_file_contains "README has a markdown distro table" "$ROOT/README.md" '| Distribution | Package | Firewall | Automatic updates | EPEL |'
-assert_false "no unfenced ASCII tables remain in docs" grep -q '^+---' "$ROOT/README.md" "$ROOT"/docs/*.md
+if [ -z "$(awk '/^```/{f=!f; next} !f && /^\+---/{print FILENAME":"FNR}' "$ROOT/README.md" "$ROOT"/docs/*.md)" ]; then
+  pass "no unfenced ASCII tables remain in docs"
+else
+  fail "no unfenced ASCII tables remain in docs" "found ASCII table lines outside a code fence"
+fi
 assert_file_contains "README documents the module table" "$ROOT/README.md" '| Module | What it does | Why it matters |'
 for _m in audit deps harden hermes webapp import verify; do
-  assert_file_contains "README defines module $_m" "$ROOT/README.md" "| \`$_m\` |"
+  assert_file_contains "README defines module $_m" "$ROOT/README.md" "\`$_m\` |"
 done
 assert_file_contains "README explains options" "$ROOT/README.md" '| Option | What it does |'
 assert_file_contains "help text lists module summaries" "$ROOT/otto.sh" 'Modules (in order; choose with --only / --skip):'
+assert_file_contains "README options use plain code spans" "$ROOT/README.md" '| `-y`, `--yes` |'
+assert_file_contains "README code examples use plain comments" "$ROOT/README.md" '# Dry run first: prints every action, changes nothing'
+assert_file_contains "README spells out the tool name" "$ROOT/README.md" 'Installs the packages Hermes Otto Config depends on'
+assert_file_contains "README code panels are black terminal boxes" "$ROOT/README.md" '\bbox[#000000,12pt,border:1px solid #4f4f4f]'
+assert_false "no plain bash fences remain in README" bash -c "grep -q '\`\`\`bash' '$ROOT/README.md'"
+assert_file_contains "code comments use light grey" "$ROOT/README.md" '\color{#bbbbbb}{\texttt{# Dry run first'
+assert_file_contains "code commands use pastel green" "$ROOT/README.md" '\color{#a8ff60}{\texttt{curl}}'
+assert_file_contains "code flags use pastel yellow" "$ROOT/README.md" '\color{#ffffb6}{\texttt{ -fsSL}}'
+assert_file_contains "code URLs use pastel blue" "$ROOT/README.md" '\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com'
+assert_false "README has no color-key legend" bash -c "grep -q 'Color key' '$ROOT/README.md'"
+assert_false "README does not name the retro theme" bash -c "grep -qi 'retro legends' '$ROOT/README.md'"
+assert_false "no colored-square emoji markers remain" bash -c "grep -nE '🟦|🟨|🟥|🟪|🟧|🟩|⬜' '$ROOT/README.md' | grep -q ."
+assert_file_contains "README shows the ASCII module pipeline" "$ROOT/README.md" '| audit  | -> | deps |'
+assert_file_contains "README banner ends with a terminal prompt" "$ROOT/README.md" 'user@vps ~ > sudo bash otto.sh --dry-run'
+assert_false "no bare Otto in README prose" bash -c "grep -nE '(^|[^a-zA-Z])Otto([^a-zA-Z]|\$)' '$ROOT/README.md' | grep -v 'Hermes Otto' | grep -q ."
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ] || { printf 'Failed: %s\n' "${FAILED_NAMES[*]}" >&2; exit 1; }

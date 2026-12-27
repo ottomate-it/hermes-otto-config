@@ -8,6 +8,8 @@
 +============================================================================+
 |             DEFAULT DENY. EXPLICIT ALLOW. REVERSIBLE.                      |
 +============================================================================+
+
+user@vps ~ > sudo bash otto.sh --dry-run
 ```
 
 # Hermes Otto Config
@@ -23,11 +25,30 @@ Agent as a sandboxed systemd service.
 
 ## Why this exists
 
-A useful agent needs persistent state, network access, and permission to do work.
-A server exposed to the internet also needs a small attack surface. Hermes Otto
-Config makes those requirements meet deliberately: inspect the host before
-changing it, preserve what was there, allow only what the service needs, and make
-every run repeatable.
+I wanted to run Hermes Agent on a cloud VPS without leaving the front door open.
+A freshly rented server has roughly the security posture of a hotel room with
+the door propped open: fine until somebody wanders in. Hermes is useful because
+it remembers things, reaches the network, and acts on your behalf — which is
+also a fair description of what an attacker wants a program on your server to
+do. So the host needs real Linux hardening: SSH locked down, a firewall that
+denies by default, fail2ban watching the door, automatic security updates, and
+the agent boxed into its own unprivileged account with a short list of places it
+is allowed to write.
+
+Hermes Otto Config exists so that setup is one command instead of an afternoon of
+copy-pasting from six browser tabs. It asks a few questions, shows its plan,
+backs up anything it is about to touch, and explains what each step does and why
+it is doing it. Run it with `--dry-run` first and you can read every change
+before a single byte moves — being easy to understand was a design goal, not a
+bonus.
+
+A word of honesty: this is a best-effort baseline, **not comprehensive and not
+production-ready**. It is not going to out-think a determined attacker, and it
+is not a substitute for reading the output and keeping your own backups. What it
+aims to do is take most Linux distros you get from a hosting provider (Ubuntu,
+Debian, RHEL, AlmaLinux, Rocky, Fedora) from "freshly rented" to "sensible
+security defaults" quickly, reversibly, and without requiring a security team to
+interpret the result.
 
 It is an installer and hardening tool, not a hosted control plane. Your server,
 credentials, backups, and remote-access relationship remain under your control.
@@ -62,16 +83,22 @@ Run a dry run first. Read the proposed changes before allowing writes.
 
 ### From the published repository
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh \
-  | sudo bash -s -- --dry-run
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Dry run first: prints every action, changes nothing}}\\[4pt]
+\color{#a8ff60}{\texttt{curl}}\color{#ffffb6}{\texttt{ -fsSL}}\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ff6c60}{\texttt{  |}}\color{#a8ff60}{\texttt{ sudo bash}}\color{#ffffb6}{\texttt{ -s -- --dry-run}}
+\end{array}}
 ```
 
 Then run the same entry point without `--dry-run`:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh \
-  | sudo bash
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Happy with the plan? Apply it for real}}\\[4pt]
+\color{#a8ff60}{\texttt{curl}}\color{#ffffb6}{\texttt{ -fsSL}}\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ff6c60}{\texttt{  |}}\color{#a8ff60}{\texttt{ sudo bash}}
+\end{array}}
 ```
 
 The bootstrapper clones into `/opt/hermes-otto-config` by default and executes
@@ -80,31 +107,41 @@ inspect the source first if that better fits your operating practice.
 
 ### From a local checkout
 
-```bash
-sudo bash otto.sh --dry-run
-sudo bash otto.sh
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Preview first}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --dry-run}}\\[4pt]
+\color{#bbbbbb}{\texttt{# Apply for real}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}
+\end{array}}
 ```
 
 ## Interactive and flag-driven use
 
-With no `--yes`, Otto prompts only for values not already supplied. It asks for
+With no `--yes`, Hermes Otto Config prompts only for values not already supplied. It asks for
 the public Webapp URL and an optional SSH public key, shows the module plan, and
 asks for confirmation. Leaving the key blank keeps password authentication
 enabled; leaving the URL blank skips public Webapp configuration.
 
 For repeatable provisioning, provide the choices as arguments:
 
-```bash
-sudo bash otto.sh --yes \
-  --public-url https://hermes.example.com \
-  --ssh-key-file /root/.ssh/authorized_keys \
-  --site-root /var/www/example
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Unattended run: answer the questions up front}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --yes}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ffffb6}{\texttt{  --public-url}}\color{#96cbfe}{\texttt{ https://hermes.example.com}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ffffb6}{\texttt{  --ssh-key-file}}\color{#96cbfe}{\texttt{ /root/.ssh/authorized_keys}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ffffb6}{\texttt{  --site-root}}\color{#96cbfe}{\texttt{ /var/www/example}}
+\end{array}}
 ```
 
 A shell-style defaults file can be loaded with `--config`:
 
-```bash
-sudo bash otto.sh --config /root/otto-local.conf --dry-run
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Load saved defaults, preview only}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --config}}\color{#96cbfe}{\texttt{ /root/otto-local.conf}}\color{#ffffb6}{\texttt{ --dry-run}}
+\end{array}}
 ```
 
 Keep local configuration and secrets out of version control. See
@@ -112,7 +149,7 @@ Keep local configuration and secrets out of version control. See
 
 ## Command-line reference
 
-Run Otto from a repository checkout with `sudo bash otto.sh [options]`. With no
+Run Hermes Otto Config from a repository checkout with `sudo bash otto.sh [options]`. With no
 options it starts an interactive wizard; the options below simply answer those
 questions up front so the same command also works unattended.
 
@@ -121,7 +158,7 @@ questions up front so the same command also works unattended.
 | Option | What it does |
 | --- | --- |
 | `-y`, `--yes` | Run without asking questions and accept the defaults. Alias: `--non-interactive`. Safe unattended: password SSH login is disabled only when a valid public key is available. |
-| `-n`, `--dry-run` | Preview mode. Print every action Otto would take, then exit without changing the host. Run this first. |
+| `-n`, `--dry-run` | Preview mode. Print every action Hermes Otto Config would take, then exit without changing the host. Run this first. |
 | `--config FILE` | Load saved defaults from a shell-style file (for example `OTTO_PUBLIC_URL="https://hermes.example.com"`). Flags given on the command line override the file. |
 | `--only MODULE[,..]` | Run only the listed modules, in their normal order (see [Modules](#modules)). Example: `--only harden`. |
 | `--skip MODULE[,..]` | Run every module except the listed ones. Example: `--skip webapp,import`. |
@@ -136,15 +173,20 @@ questions up front so the same command also works unattended.
 | `--no-webapp` | Skip the `webapp` module. Chat gateway only; no browser or mobile remote access. |
 | `--docker` | Let Hermes use Docker by adding the service account to the `docker` group. Warning: the `docker` group is root-equivalent. Only use it if Hermes must manage containers. |
 | `--no-banner` | Do not print the ASCII banner. |
-| `--debug` | Print verbose internal logging while Otto runs (useful for troubleshooting). |
-| `--version` | Print the Otto version and exit. |
+| `--debug` | Print verbose internal logging while Hermes Otto Config runs (useful for troubleshooting). |
+| `--version` | Print the Hermes Otto Config version and exit. |
 | `-h`, `--help` | Print the built-in option reference and exit. |
+
 
 ### Modules
 
-Otto is built from seven modules that run in a fixed order:
+Hermes Otto Config is built from seven modules that run in a fixed order:
 
-`audit` → `deps` → `harden` → `hermes` → `webapp` → `import` → `verify`
+```text
++--------+    +------+    +--------+    +--------+    +--------+    +--------+    +--------+
+| audit  | -> | deps | -> | harden | -> | hermes | -> | webapp | -> | import | -> | verify |
++--------+    +------+    +--------+    +--------+    +--------+    +--------+    +--------+
+```
 
 Each module does one job. It checks before it changes anything, backs up every
 file it replaces, and can be re-run safely. Use `--only` or `--skip` to run a
@@ -152,8 +194,8 @@ subset of them.
 
 | Module | What it does | Why it matters |
 | --- | --- | --- |
-| `audit` | Read-only inventory of the host: SSH settings, firewall rules, fail2ban, automatic updates, Docker, and listening ports. Copies every configuration file Otto might change into `/root/otto-backups/<timestamp>/` with `MANIFEST.txt` and `ROLLBACK.txt`. | Changes nothing. Shows the server's starting point and gives you the exact files to restore if you ever want to undo a change. |
-| `deps` | Installs the packages Otto depends on — `curl`, `git`, the SSH server, `fail2ban`, the firewall (`ufw` or `firewalld`), and the automatic-update service — using `apt-get` or `dnf` for your distro, adding EPEL on RHEL-family hosts when needed. Then verifies the commands exist. | The hardening and Hermes modules need these tools. Running `deps` by itself lets you see what would be installed before anything else changes. |
+| `audit` | Read-only inventory of the host: SSH settings, firewall rules, fail2ban, automatic updates, Docker, and listening ports. Copies every configuration file Hermes Otto Config might change into `/root/otto-backups/<timestamp>/` with `MANIFEST.txt` and `ROLLBACK.txt`. | Changes nothing. Shows the server's starting point and gives you the exact files to restore if you ever want to undo a change. |
+| `deps` | Installs the packages Hermes Otto Config depends on — `curl`, `git`, the SSH server, `fail2ban`, the firewall (`ufw` or `firewalld`), and the automatic-update service — using `apt-get` or `dnf` for your distro, adding EPEL on RHEL-family hosts when needed. Then verifies the commands exist. | The hardening and Hermes modules need these tools. Running `deps` by itself lets you see what would be installed before anything else changes. |
 | `harden` | Applies the security baseline: an SSH drop-in that turns off password login (only after confirming a valid key is in place), a conservative `sysctl` kernel baseline, fail2ban, a default-deny firewall that opens ports 80 and 443 only when a web server exists, and automatic security updates without automatic reboots. Every change is validated; a broken `sshd` configuration is rolled back automatically. | Blocks the most common attacks on internet-facing servers while keeping your own login working. |
 | `hermes` | Creates the non-admin `hermes` account, installs Hermes Agent as that user, locks down the Hermes home directory (`.env` becomes mode `600`), installs the `systemd` service, layers the explicit-allow sandbox drop-in over it, then restarts and checks the service. | Runs Hermes as a boot-time system service without admin rights, able to write only where you explicitly allow. |
 | `webapp` | Configures remote access to the Hermes Webapp: signs in through Nous Portal OAuth, registers `--public-url`, starts the Webapp on loopback `127.0.0.1:9120`, installs and enables the mobile connector plugin, and prints the Cloudflare Tunnel or Tailscale Serve steps and phone pairing instructions. | Lets the Hermes phone and desktop apps reach the server without opening a public port. When no `--public-url` is set it changes nothing and only prints how to enable it later. |
@@ -162,10 +204,12 @@ subset of them.
 
 Examples — run a single module, restore a backup, or skip one part:
 
-```bash
-sudo bash otto.sh --only harden
-sudo bash otto.sh --only import --import-backup /root/hermes-backup.tar.gz
-sudo bash otto.sh --skip webapp --yes
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ harden}}\color{#bbbbbb}{\texttt{  # just the security baseline}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}\color{#bbbbbb}{\texttt{  # restore a backup}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --skip}}\color{#eeeeee}{\texttt{ webapp}}\color{#ffffb6}{\texttt{ --yes}}\color{#bbbbbb}{\texttt{  # unattended, chat gateway only}}
+\end{array}}
 ```
 
 ### New to Linux? Terms used in this section
@@ -208,7 +252,7 @@ CI image matrix and its scope.
 - **fail2ban:** configures SSH brute-force protection using the host's native
   logging and firewall environment.
 - **Firewall:** denies unsolicited inbound traffic by default. Ports 80 and 443
-  are opened only when a web server is present. Otto never opens 9120 or 8642.
+  are opened only when a web server is present. Hermes Otto Config never opens 9120 or 8642.
 - **Updates:** enables `unattended-upgrades` or `dnf-automatic` without enabling
   automatic reboots.
 - **Hermes service:** uses a dedicated non-admin account, loopback application
@@ -233,7 +277,7 @@ directive, SSH recovery, secrets handling, and vulnerability reporting.
 ## Remote access
 
 Hermes Mobile, Hermes Desktop, and the browser workspace use the **Webapp
-listener** on `127.0.0.1:9120`. Otto supports registration through Nous Portal
+listener** on `127.0.0.1:9120`. Hermes Otto Config supports registration through Nous Portal
 OAuth and an HTTPS front end using one of these approaches:
 
 - A **named Cloudflare Tunnel** with a stable hostname; or
@@ -256,15 +300,21 @@ pairing, desktop, and verification procedure.
 
 Pass an existing Hermes backup during installation:
 
-```bash
-sudo bash otto.sh --import-backup /root/hermes-backup.tar.gz
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Restore an existing backup while installing}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}
+\end{array}}
 ```
 
 Or select only the import module on an already installed host:
 
-```bash
-sudo bash otto.sh --only import \
-  --import-backup /root/hermes-backup.zip
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Import only: restores the backup into the Hermes home}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ffffb6}{\texttt{  --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.zip}}
+\end{array}}
 ```
 
 Accepted inputs are a directory, `.tar.gz`, `.tgz`, or `.zip`. `--hermes-home`
@@ -287,13 +337,16 @@ Changed files are preserved beneath a timestamped directory:
 basic restoration instructions. Restore only the files relevant to the change
 you are reversing. For example, after choosing the correct backup directory:
 
-```bash
-BACKUP_DIR=/root/otto-backups/20261226-120000-1234
-sudo cp -a "$BACKUP_DIR/files/etc/ssh/sshd_config" /etc/ssh/sshd_config
-sudo sshd -t
-sudo systemctl restart ssh.socket 2>/dev/null \
-  || sudo systemctl reload ssh \
-  || sudo systemctl reload sshd
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Undo: restore one file from the backup, then validate}}\\[4pt]
+\color{#ff9cfe}{\texttt{BACKUP_DIR}}\color{#ff6c60}{\texttt{=}}\color{#96cbfe}{\texttt{/root/otto-backups/20261226-120000-1234}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo cp}}\color{#ffffb6}{\texttt{ -a}}\color{#c6c5fe}{\texttt{ "$BACKUP_DIR/files/etc/ssh/sshd_config"}}\color{#96cbfe}{\texttt{ /etc/ssh/sshd_config}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo sshd}}\color{#ffffb6}{\texttt{ -t}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo systemctl}}\color{#eeeeee}{\texttt{ restart ssh.socket}}\color{#ff6c60}{\texttt{ 2>}}\color{#96cbfe}{\texttt{/dev/null}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ff6c60}{\texttt{  ||}}\color{#a8ff60}{\texttt{ sudo systemctl}}\color{#eeeeee}{\texttt{ reload}}\color{#a8ff60}{\texttt{ ssh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ff6c60}{\texttt{  ||}}\color{#a8ff60}{\texttt{ sudo systemctl}}\color{#eeeeee}{\texttt{ reload}}\color{#a8ff60}{\texttt{ sshd}}
+\end{array}}
 ```
 
 Keep a working administrative session open while recovering SSH. A backup is not
@@ -301,8 +354,11 @@ an off-host disaster-recovery copy; protect and copy important backups separatel
 
 ## Testing and CI
 
-```bash
-bash tests/run_tests.sh
+```math
+\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
+\color{#bbbbbb}{\texttt{# Run the local test suite}}\\[4pt]
+\color{#a8ff60}{\texttt{bash}}\color{#eeeeee}{\texttt{ tests/run_tests.sh}}
+\end{array}}
 ```
 
 The dependency-free Bash suite uses temporary directories and `os-release`
