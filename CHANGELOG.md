@@ -5,6 +5,16 @@ All notable changes to Hermes Otto Config are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project intends to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Fixed GitHub rendering of the README badges and tables: inline markdown
+  badges and GitHub-flavored tables in the README and docs.
+- Expanded the command-line reference with plain-language option descriptions,
+  a module table (what each module does and why it matters), examples, and a
+  newcomer glossary; `otto.sh --help` now summarizes the modules too.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

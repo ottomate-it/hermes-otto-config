@@ -82,6 +82,19 @@ Choices:
       --docker              Allow Hermes to use Docker (adds it to the docker group;
                             warning: docker group is root-equivalent).
 
+Modules (in order; choose with --only / --skip):
+  audit    Read-only inventory; backs up SSH, firewall, fail2ban, sysctl and
+           auto-update config before anything changes.
+  deps     Installs curl, git, SSH server, fail2ban, firewall and automatic
+           updates using apt-get or dnf (adds EPEL on RHEL-family hosts).
+  harden   Applies the SSH, sysctl, fail2ban, firewall and auto-update baseline.
+  hermes   Installs Hermes as a non-admin systemd service with a sandbox.
+  webapp   Configures Webapp remote access (Nous OAuth, 127.0.0.1:9120, mobile
+           connector) and prints tunnel and pairing steps.
+  import   Restores a Hermes backup; runs only with --import-backup.
+  verify   Shows effective settings, firewall and service status, backups,
+           and rollback/log commands.
+
 Hermes Otto Config backs up every file it changes under /root/otto-backups/<timestamp>/.
 Set OTTO_ALLOW_ADMIN_SERVICE_USER=1 only if you insist on running the service as an
 account that already has sudo/wheel (not recommended).

@@ -106,9 +106,15 @@ assert_file_contains "address families include AF_NETLINK" "$ROOT/lib/hermes.sh"
 # --- 7. documentation rendering guards -----------------------------------------
 assert_false "README uses markdown badges, not raw HTML anchors" grep -q '^<a href=' "$ROOT/README.md"
 assert_eq "README has five inline badges" 5 "$(grep -c '^\[!\[' "$ROOT/README.md")"
-assert_file_contains "README has a markdown CLI table" "$ROOT/README.md" '| Flag | Purpose |'
+assert_file_contains "README has a markdown options table" "$ROOT/README.md" '| Option | What it does |'
 assert_file_contains "README has a markdown distro table" "$ROOT/README.md" '| Distribution | Package | Firewall | Automatic updates | EPEL |'
 assert_false "no unfenced ASCII tables remain in docs" grep -q '^+---' "$ROOT/README.md" "$ROOT"/docs/*.md
+assert_file_contains "README documents the module table" "$ROOT/README.md" '| Module | What it does | Why it matters |'
+for _m in audit deps harden hermes webapp import verify; do
+  assert_file_contains "README defines module $_m" "$ROOT/README.md" "| \`$_m\` |"
+done
+assert_file_contains "README explains options" "$ROOT/README.md" '| Option | What it does |'
+assert_file_contains "help text lists module summaries" "$ROOT/otto.sh" 'Modules (in order; choose with --only / --skip):'
 
 printf '\n%d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ] || { printf 'Failed: %s\n' "${FAILED_NAMES[*]}" >&2; exit 1; }

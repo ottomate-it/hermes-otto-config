@@ -112,34 +112,75 @@ Keep local configuration and secrets out of version control. See
 
 ## Command-line reference
 
-```text
-sudo bash otto.sh [options]
+Run Otto from a repository checkout with `sudo bash otto.sh [options]`. With no
+options it starts an interactive wizard; the options below simply answer those
+questions up front so the same command also works unattended.
+
+### Options
+
+| Option | What it does |
+| --- | --- |
+| `-y`, `--yes` | Run without asking questions and accept the defaults. Alias: `--non-interactive`. Safe unattended: password SSH login is disabled only when a valid public key is available. |
+| `-n`, `--dry-run` | Preview mode. Print every action Otto would take, then exit without changing the host. Run this first. |
+| `--config FILE` | Load saved defaults from a shell-style file (for example `OTTO_PUBLIC_URL="https://hermes.example.com"`). Flags given on the command line override the file. |
+| `--only MODULE[,..]` | Run only the listed modules, in their normal order (see [Modules](#modules)). Example: `--only harden`. |
+| `--skip MODULE[,..]` | Run every module except the listed ones. Example: `--skip webapp,import`. |
+| `--public-url URL` | The public `https://` address people will open to reach the Hermes Webapp from a browser, the desktop app, or a phone. Required to enable the `webapp` module. |
+| `--import-backup PATH` | Restore an existing Hermes backup from a directory, `.tar.gz`, `.tgz`, or `.zip`. This is what enables the `import` module. |
+| `--admin-user NAME` | An existing sudo user account to log in with over SSH. When given, direct root SSH login is also disabled. |
+| `--ssh-key KEY` | Authorize an SSH public key (paste it from your password manager) so key-based login works before password login is switched off. |
+| `--ssh-key-file PATH` | Read the SSH public key from a file instead of pasting it on the command line. |
+| `--site-root PATH` | Allow Hermes to write to one more directory inside its sandbox (for example a website root). Repeat the option to allow several directories. |
+| `--hermes-user NAME` | Unix account the Hermes service runs as. Default: `hermes`. |
+| `--hermes-home DIR` | Directory holding Hermes configuration, memory, and skills. Default: `/opt/hermes/.hermes`. |
+| `--no-webapp` | Skip the `webapp` module. Chat gateway only; no browser or mobile remote access. |
+| `--docker` | Let Hermes use Docker by adding the service account to the `docker` group. Warning: the `docker` group is root-equivalent. Only use it if Hermes must manage containers. |
+| `--no-banner` | Do not print the ASCII banner. |
+| `--debug` | Print verbose internal logging while Otto runs (useful for troubleshooting). |
+| `--version` | Print the Otto version and exit. |
+| `-h`, `--help` | Print the built-in option reference and exit. |
+
+### Modules
+
+Otto is built from seven modules that run in a fixed order:
+
+`audit` → `deps` → `harden` → `hermes` → `webapp` → `import` → `verify`
+
+Each module does one job. It checks before it changes anything, backs up every
+file it replaces, and can be re-run safely. Use `--only` or `--skip` to run a
+subset of them.
+
+| Module | What it does | Why it matters |
+| --- | --- | --- |
+| `audit` | Read-only inventory of the host: SSH settings, firewall rules, fail2ban, automatic updates, Docker, and listening ports. Copies every configuration file Otto might change into `/root/otto-backups/<timestamp>/` with `MANIFEST.txt` and `ROLLBACK.txt`. | Changes nothing. Shows the server's starting point and gives you the exact files to restore if you ever want to undo a change. |
+| `deps` | Installs the packages Otto depends on — `curl`, `git`, the SSH server, `fail2ban`, the firewall (`ufw` or `firewalld`), and the automatic-update service — using `apt-get` or `dnf` for your distro, adding EPEL on RHEL-family hosts when needed. Then verifies the commands exist. | The hardening and Hermes modules need these tools. Running `deps` by itself lets you see what would be installed before anything else changes. |
+| `harden` | Applies the security baseline: an SSH drop-in that turns off password login (only after confirming a valid key is in place), a conservative `sysctl` kernel baseline, fail2ban, a default-deny firewall that opens ports 80 and 443 only when a web server exists, and automatic security updates without automatic reboots. Every change is validated; a broken `sshd` configuration is rolled back automatically. | Blocks the most common attacks on internet-facing servers while keeping your own login working. |
+| `hermes` | Creates the non-admin `hermes` account, installs Hermes Agent as that user, locks down the Hermes home directory (`.env` becomes mode `600`), installs the `systemd` service, layers the explicit-allow sandbox drop-in over it, then restarts and checks the service. | Runs Hermes as a boot-time system service without admin rights, able to write only where you explicitly allow. |
+| `webapp` | Configures remote access to the Hermes Webapp: signs in through Nous Portal OAuth, registers `--public-url`, starts the Webapp on loopback `127.0.0.1:9120`, installs and enables the mobile connector plugin, and prints the Cloudflare Tunnel or Tailscale Serve steps and phone pairing instructions. | Lets the Hermes phone and desktop apps reach the server without opening a public port. When no `--public-url` is set it changes nothing and only prints how to enable it later. |
+| `import` | Restores an existing Hermes backup — a directory or an archive — into the Hermes home. Rejects unsafe archive entries (path traversal, symlinks), backs up what is already there, restores the files, and fixes ownership and permissions. | Moves your existing Hermes memory, skills, and settings to the new server in one step. Runs only when `--import-backup` is given. |
+| `verify` | Prints the final state: effective `sshd` settings, firewall status, `hermes-gateway` service status, a reminder that Docker-published ports bypass the firewall, the backup path, and the commands to restore SSH or follow the logs. | Confirms what actually took effect and hands you the rollback and troubleshooting commands. |
+
+Examples — run a single module, restore a backup, or skip one part:
+
+```bash
+sudo bash otto.sh --only harden
+sudo bash otto.sh --only import --import-backup /root/hermes-backup.tar.gz
+sudo bash otto.sh --skip webapp --yes
 ```
 
-| Flag | Purpose |
-| --- | --- |
-| `-y`, `--yes` | Accept defaults; skip confirmation prompts. |
-| `-n`, `--dry-run` | Print actions without changing the host. |
-| `--config FILE` | Source shell-style default values. |
-| `--only MODULE[,..]` | Run only the named modules. |
-| `--skip MODULE[,..]` | Skip the named modules. |
-| `--public-url URL` | Set the public HTTPS Webapp URL. |
-| `--import-backup PATH` | Import a directory or supported archive. |
-| `--admin-user NAME` | Use a sudo user; disable root SSH login. |
-| `--ssh-key KEY` | Authorize a validated SSH public key. |
-| `--ssh-key-file PATH` | Read an SSH public key from a file. |
-| `--site-root PATH` | Add a writable sandbox path; repeatable. |
-| `--hermes-user NAME` | Set service account; default: `hermes`. |
-| `--hermes-home DIR` | Default: `/opt/hermes/.hermes`. |
-| `--no-webapp` | Skip Webapp and tunnel setup. |
-| `--docker` | Allow Docker access; root-equivalent. |
-| `--no-banner` | Suppress the ASCII banner. |
-| `--debug` | Enable verbose internal logging. |
-| `--version` | Print the version and exit. |
-| `-h`, `--help` | Print command help and exit. |
+### New to Linux? Terms used in this section
 
-Module names accepted by `--only` and `--skip` are `audit`, `deps`, `harden`,
-`hermes`, `webapp`, `import`, and `verify`.
+| Term | What it means here |
+| --- | --- |
+| SSH | Encrypted remote login to the server from your computer. |
+| SSH public key | A login credential stored on the server that lets you sign in without a password; your private key stays on your computer. |
+| `sshd` | The SSH server program running on the server that accepts those logins. |
+| `sudo` | Runs a command with administrator (root) privileges. |
+| Firewall | A filter that decides which network connections reach the server. "Default deny" means all inbound connections are blocked unless explicitly allowed. |
+| `fail2ban` | Watches login logs and temporarily blocks IP addresses that keep failing to sign in. |
+| `sysctl` | Settings for the Linux kernel (networking, memory, and security behaviour). |
+| `systemd`, unit, drop-in | `systemd` is the Linux service manager that starts and watches background programs. A unit is a service's definition file; a drop-in is a small extra file layered on top of it to add settings without editing the original. |
+| Loopback (`127.0.0.1`) | The server itself. A program listening on loopback is reachable only from the server, so a tunnel must be placed in front of it. |
 
 ## Distro support
 
