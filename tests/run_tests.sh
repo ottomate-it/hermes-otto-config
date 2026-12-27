@@ -119,7 +119,7 @@ for _m in audit deps harden hermes webapp import verify; do
 done
 assert_file_contains "README explains options" "$ROOT/README.md" '| Option | What it does |'
 assert_file_contains "help text lists module summaries" "$ROOT/otto.sh" 'Modules (in order; choose with --only / --skip):'
-assert_file_contains "README options use plain code spans" "$ROOT/README.md" '| `-y`, `--yes` |'
+assert_file_contains "README options use plain code spans" "$ROOT/README.md" "| \`-y\`, \`--yes\` |"
 assert_file_contains "README code examples use plain comments" "$ROOT/README.md" '# Dry run first: prints every action, changes nothing'
 assert_file_contains "README spells out the tool name" "$ROOT/README.md" 'Installs the packages Hermes Otto Config depends on'
 assert_file_contains "README code panels are black terminal boxes" "$ROOT/README.md" '\bbox[#000000,12pt,border:1px solid #4f4f4f]'
