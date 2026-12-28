@@ -83,22 +83,18 @@ Run a dry run first. Read the proposed changes before allowing writes.
 
 ### From the published repository
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Dry run first: prints every action, changes nothing}}\\[4pt]
-\color{#a8ff60}{\texttt{curl}}\color{#ffffb6}{\texttt{ -fsSL}}\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ff6c60}{\texttt{  |}}\color{#a8ff60}{\texttt{ sudo bash}}\color{#ffffb6}{\texttt{ -s -- --dry-run}}
-\end{array}}
+```bash
+# Dry run first: prints every action, changes nothing
+curl -fsSL https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh \
+  | sudo bash -s -- --dry-run
 ```
 
 Then run the same entry point without `--dry-run`:
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Happy with the plan? Apply it for real}}\\[4pt]
-\color{#a8ff60}{\texttt{curl}}\color{#ffffb6}{\texttt{ -fsSL}}\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ff6c60}{\texttt{  |}}\color{#a8ff60}{\texttt{ sudo bash}}
-\end{array}}
+```bash
+# Happy with the plan? Apply it for real
+curl -fsSL https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh \
+  | sudo bash
 ```
 
 The bootstrapper clones into `/opt/hermes-otto-config` by default and executes
@@ -107,13 +103,11 @@ inspect the source first if that better fits your operating practice.
 
 ### From a local checkout
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Preview first}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --dry-run}}\\[4pt]
-\color{#bbbbbb}{\texttt{\# Apply for real}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}
-\end{array}}
+```bash
+# Preview first
+sudo bash otto.sh --dry-run
+# Apply for real
+sudo bash otto.sh
 ```
 
 ## Interactive and flag-driven use
@@ -125,23 +119,19 @@ enabled; leaving the URL blank skips public Webapp configuration.
 
 For repeatable provisioning, provide the choices as arguments:
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Unattended run: answer the questions up front}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --yes}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ffffb6}{\texttt{  --public-url}}\color{#96cbfe}{\texttt{ https://hermes.example.com}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ffffb6}{\texttt{  --ssh-key-file}}\color{#96cbfe}{\texttt{ /root/.ssh/authorized\_keys}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ffffb6}{\texttt{  --site-root}}\color{#96cbfe}{\texttt{ /var/www/example}}
-\end{array}}
+```bash
+# Unattended run: answer the questions up front
+sudo bash otto.sh --yes \
+  --public-url https://hermes.example.com \
+  --ssh-key-file /root/.ssh/authorized_keys \
+  --site-root /var/www/example
 ```
 
 A shell-style defaults file can be loaded with `--config`:
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Load saved defaults, preview only}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --config}}\color{#96cbfe}{\texttt{ /root/otto-local.conf}}\color{#ffffb6}{\texttt{ --dry-run}}
-\end{array}}
+```bash
+# Load saved defaults, preview only
+sudo bash otto.sh --config /root/otto-local.conf --dry-run
 ```
 
 Keep local configuration and secrets out of version control. See
@@ -204,12 +194,10 @@ subset of them.
 
 Examples — run a single module, restore a backup, or skip one part:
 
-```math
-\boxed{\begin{array}{l}
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ harden}}\color{#bbbbbb}{\texttt{  \# just the security baseline}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}\color{#bbbbbb}{\texttt{  \# restore a backup}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --skip}}\color{#eeeeee}{\texttt{ webapp}}\color{#ffffb6}{\texttt{ --yes}}\color{#bbbbbb}{\texttt{  \# unattended, chat gateway only}}
-\end{array}}
+```bash
+sudo bash otto.sh --only harden  # just the security baseline
+sudo bash otto.sh --only import --import-backup /root/hermes-backup.tar.gz  # restore a backup
+sudo bash otto.sh --skip webapp --yes  # unattended, chat gateway only
 ```
 
 ### New to Linux? Terms used in this section
@@ -300,21 +288,17 @@ pairing, desktop, and verification procedure.
 
 Pass an existing Hermes backup during installation:
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Restore an existing backup while installing}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}
-\end{array}}
+```bash
+# Restore an existing backup while installing
+sudo bash otto.sh --import-backup /root/hermes-backup.tar.gz
 ```
 
 Or select only the import module on an already installed host:
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Import only: restores the backup into the Hermes home}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ffffb6}{\texttt{  --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.zip}}
-\end{array}}
+```bash
+# Import only: restores the backup into the Hermes home
+sudo bash otto.sh --only import \
+  --import-backup /root/hermes-backup.zip
 ```
 
 Accepted inputs are a directory, `.tar.gz`, `.tgz`, or `.zip`. `--hermes-home`
@@ -337,16 +321,14 @@ Changed files are preserved beneath a timestamped directory:
 basic restoration instructions. Restore only the files relevant to the change
 you are reversing. For example, after choosing the correct backup directory:
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Undo: restore one file from the backup, then validate}}\\[4pt]
-\color{#ff9cfe}{\texttt{BACKUP\_DIR}}\color{#ff6c60}{\texttt{=}}\color{#96cbfe}{\texttt{/root/otto-backups/20261226-120000-1234}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo cp}}\color{#ffffb6}{\texttt{ -a}}\color{#c6c5fe}{\texttt{ "\$BACKUP\_DIR/files/etc/ssh/sshd\_config"}}\color{#96cbfe}{\texttt{ /etc/ssh/sshd\_config}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo sshd}}\color{#ffffb6}{\texttt{ -t}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo systemctl}}\color{#eeeeee}{\texttt{ restart ssh.socket}}\color{#ff6c60}{\texttt{ 2>}}\color{#96cbfe}{\texttt{/dev/null}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ff6c60}{\texttt{  ||}}\color{#a8ff60}{\texttt{ sudo systemctl}}\color{#eeeeee}{\texttt{ reload}}\color{#a8ff60}{\texttt{ ssh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ff6c60}{\texttt{  ||}}\color{#a8ff60}{\texttt{ sudo systemctl}}\color{#eeeeee}{\texttt{ reload}}\color{#a8ff60}{\texttt{ sshd}}
-\end{array}}
+```bash
+# Undo: restore one file from the backup, then validate
+BACKUP_DIR=/root/otto-backups/20261226-120000-1234
+sudo cp -a "$BACKUP_DIR/files/etc/ssh/sshd_config" /etc/ssh/sshd_config
+sudo sshd -t
+sudo systemctl restart ssh.socket 2>/dev/null \
+  || sudo systemctl reload ssh \
+  || sudo systemctl reload sshd
 ```
 
 Keep a working administrative session open while recovering SSH. A backup is not
@@ -354,11 +336,9 @@ an off-host disaster-recovery copy; protect and copy important backups separatel
 
 ## Testing and CI
 
-```math
-\boxed{\begin{array}{l}
-\color{#bbbbbb}{\texttt{\# Run the local test suite}}\\[4pt]
-\color{#a8ff60}{\texttt{bash}}\color{#eeeeee}{\texttt{ tests/run\_tests.sh}}
-\end{array}}
+```bash
+# Run the local test suite
+bash tests/run_tests.sh
 ```
 
 The dependency-free Bash suite uses temporary directories and `os-release`

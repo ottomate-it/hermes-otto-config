@@ -122,15 +122,11 @@ assert_file_contains "help text lists module summaries" "$ROOT/otto.sh" 'Modules
 assert_file_contains "README options use plain code spans" "$ROOT/README.md" "| \`-y\`, \`--yes\` |"
 assert_file_contains "README code examples use plain comments" "$ROOT/README.md" '# Dry run first: prints every action, changes nothing'
 assert_file_contains "README spells out the tool name" "$ROOT/README.md" 'Installs the packages Hermes Otto Config depends on'
-assert_file_contains "README code panels are boxed terminal panels" "$ROOT/README.md" '\boxed{\begin{array}{l}'
-assert_false "README does not use the unsupported bbox macro" bash -c "grep -qF '\bbox' '$ROOT/README.md'"
-assert_false "no plain bash fences remain in README" bash -c "grep -q '\`\`\`bash' '$ROOT/README.md'"
-assert_file_contains "code comments use light grey" "$ROOT/README.md" '\color{#bbbbbb}{\texttt{\# Dry run first'
-assert_file_contains "code commands use pastel green" "$ROOT/README.md" '\color{#a8ff60}{\texttt{curl}}'
-assert_file_contains "code flags use pastel yellow" "$ROOT/README.md" '\color{#ffffb6}{\texttt{ -fsSL}}'
-assert_file_contains "code URLs use pastel blue" "$ROOT/README.md" '\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com'
-assert_file_contains "code underscores are escaped for math" "$ROOT/README.md" '/root/.ssh/authorized\_keys'
-assert_file_contains "code variables escape the dollar sign" "$ROOT/README.md" "\"\\\$BACKUP\\_DIR"
+assert_file_contains "README code snippets are bash fences" "$ROOT/README.md" "\`\`\`bash"
+assert_false "README has no math-rendered code panels" bash -c "grep -q '\`\`\`math' '$ROOT/README.md'"
+assert_file_contains "code commands are intact" "$ROOT/README.md" 'curl -fsSL https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh'
+assert_file_contains "code paths are intact" "$ROOT/README.md" '/root/.ssh/authorized_keys'
+assert_file_contains "code variables are intact" "$ROOT/README.md" "\"\$BACKUP_DIR/files/etc/ssh/sshd_config\""
 assert_false "README has no color-key legend" bash -c "grep -q 'Color key' '$ROOT/README.md'"
 assert_false "README does not name the retro theme" bash -c "grep -qi 'retro legends' '$ROOT/README.md'"
 assert_false "no colored-square emoji markers remain" bash -c "grep -nE '🟦|🟨|🟥|🟪|🟧|🟩|⬜' '$ROOT/README.md' | grep -q ."
