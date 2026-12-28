@@ -130,7 +130,7 @@ assert_file_contains "code commands use pastel green" "$ROOT/README.md" '\color{
 assert_file_contains "code flags use pastel yellow" "$ROOT/README.md" '\color{#ffffb6}{\texttt{ -fsSL}}'
 assert_file_contains "code URLs use pastel blue" "$ROOT/README.md" '\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com'
 assert_file_contains "code underscores are escaped for math" "$ROOT/README.md" '/root/.ssh/authorized\_keys'
-assert_file_contains "code variables escape the dollar sign" "$ROOT/README.md" '"\$BACKUP\_DIR'
+assert_file_contains "code variables escape the dollar sign" "$ROOT/README.md" "\"\\\$BACKUP\\_DIR"
 assert_false "README has no color-key legend" bash -c "grep -q 'Color key' '$ROOT/README.md'"
 assert_false "README does not name the retro theme" bash -c "grep -qi 'retro legends' '$ROOT/README.md'"
 assert_false "no colored-square emoji markers remain" bash -c "grep -nE '🟦|🟨|🟥|🟪|🟧|🟩|⬜' '$ROOT/README.md' | grep -q ."
