@@ -84,8 +84,8 @@ Run a dry run first. Read the proposed changes before allowing writes.
 ### From the published repository
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Dry run first: prints every action, changes nothing}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Dry run first: prints every action, changes nothing}}\\[4pt]
 \color{#a8ff60}{\texttt{curl}}\color{#ffffb6}{\texttt{ -fsSL}}\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
 \color{#ff6c60}{\texttt{  |}}\color{#a8ff60}{\texttt{ sudo bash}}\color{#ffffb6}{\texttt{ -s -- --dry-run}}
 \end{array}}
@@ -94,8 +94,8 @@ Run a dry run first. Read the proposed changes before allowing writes.
 Then run the same entry point without `--dry-run`:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Happy with the plan? Apply it for real}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Happy with the plan? Apply it for real}}\\[4pt]
 \color{#a8ff60}{\texttt{curl}}\color{#ffffb6}{\texttt{ -fsSL}}\color{#96cbfe}{\texttt{ https://raw.githubusercontent.com/ottomate-it/hermes-otto-config/main/bootstrap.sh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
 \color{#ff6c60}{\texttt{  |}}\color{#a8ff60}{\texttt{ sudo bash}}
 \end{array}}
@@ -108,10 +108,10 @@ inspect the source first if that better fits your operating practice.
 ### From a local checkout
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Preview first}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Preview first}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --dry-run}}\\[4pt]
-\color{#bbbbbb}{\texttt{# Apply for real}}\\[4pt]
+\color{#bbbbbb}{\texttt{\# Apply for real}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}
 \end{array}}
 ```
@@ -126,11 +126,11 @@ enabled; leaving the URL blank skips public Webapp configuration.
 For repeatable provisioning, provide the choices as arguments:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Unattended run: answer the questions up front}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Unattended run: answer the questions up front}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --yes}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
 \color{#ffffb6}{\texttt{  --public-url}}\color{#96cbfe}{\texttt{ https://hermes.example.com}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
-\color{#ffffb6}{\texttt{  --ssh-key-file}}\color{#96cbfe}{\texttt{ /root/.ssh/authorized_keys}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
+\color{#ffffb6}{\texttt{  --ssh-key-file}}\color{#96cbfe}{\texttt{ /root/.ssh/authorized\_keys}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
 \color{#ffffb6}{\texttt{  --site-root}}\color{#96cbfe}{\texttt{ /var/www/example}}
 \end{array}}
 ```
@@ -138,8 +138,8 @@ For repeatable provisioning, provide the choices as arguments:
 A shell-style defaults file can be loaded with `--config`:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Load saved defaults, preview only}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Load saved defaults, preview only}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --config}}\color{#96cbfe}{\texttt{ /root/otto-local.conf}}\color{#ffffb6}{\texttt{ --dry-run}}
 \end{array}}
 ```
@@ -205,10 +205,10 @@ subset of them.
 Examples — run a single module, restore a backup, or skip one part:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ harden}}\color{#bbbbbb}{\texttt{  # just the security baseline}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}\color{#bbbbbb}{\texttt{  # restore a backup}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --skip}}\color{#eeeeee}{\texttt{ webapp}}\color{#ffffb6}{\texttt{ --yes}}\color{#bbbbbb}{\texttt{  # unattended, chat gateway only}}
+\boxed{\begin{array}{l}
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ harden}}\color{#bbbbbb}{\texttt{  \# just the security baseline}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}\color{#bbbbbb}{\texttt{  \# restore a backup}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --skip}}\color{#eeeeee}{\texttt{ webapp}}\color{#ffffb6}{\texttt{ --yes}}\color{#bbbbbb}{\texttt{  \# unattended, chat gateway only}}
 \end{array}}
 ```
 
@@ -301,8 +301,8 @@ pairing, desktop, and verification procedure.
 Pass an existing Hermes backup during installation:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Restore an existing backup while installing}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Restore an existing backup while installing}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.tar.gz}}
 \end{array}}
 ```
@@ -310,8 +310,8 @@ Pass an existing Hermes backup during installation:
 Or select only the import module on an already installed host:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Import only: restores the backup into the Hermes home}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Import only: restores the backup into the Hermes home}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo bash}}\color{#eeeeee}{\texttt{ otto.sh}}\color{#ffffb6}{\texttt{ --only}}\color{#eeeeee}{\texttt{ import }}\color{#ff73fd}{\backslash}\\[4pt]
 \color{#ffffb6}{\texttt{  --import-backup}}\color{#96cbfe}{\texttt{ /root/hermes-backup.zip}}
 \end{array}}
@@ -338,10 +338,10 @@ basic restoration instructions. Restore only the files relevant to the change
 you are reversing. For example, after choosing the correct backup directory:
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Undo: restore one file from the backup, then validate}}\\[4pt]
-\color{#ff9cfe}{\texttt{BACKUP_DIR}}\color{#ff6c60}{\texttt{=}}\color{#96cbfe}{\texttt{/root/otto-backups/20261226-120000-1234}}\\[4pt]
-\color{#a8ff60}{\texttt{sudo cp}}\color{#ffffb6}{\texttt{ -a}}\color{#c6c5fe}{\texttt{ "$BACKUP_DIR/files/etc/ssh/sshd_config"}}\color{#96cbfe}{\texttt{ /etc/ssh/sshd_config}}\\[4pt]
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Undo: restore one file from the backup, then validate}}\\[4pt]
+\color{#ff9cfe}{\texttt{BACKUP\_DIR}}\color{#ff6c60}{\texttt{=}}\color{#96cbfe}{\texttt{/root/otto-backups/20261226-120000-1234}}\\[4pt]
+\color{#a8ff60}{\texttt{sudo cp}}\color{#ffffb6}{\texttt{ -a}}\color{#c6c5fe}{\texttt{ "\$BACKUP\_DIR/files/etc/ssh/sshd\_config"}}\color{#96cbfe}{\texttt{ /etc/ssh/sshd\_config}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo sshd}}\color{#ffffb6}{\texttt{ -t}}\\[4pt]
 \color{#a8ff60}{\texttt{sudo systemctl}}\color{#eeeeee}{\texttt{ restart ssh.socket}}\color{#ff6c60}{\texttt{ 2>}}\color{#96cbfe}{\texttt{/dev/null}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
 \color{#ff6c60}{\texttt{  ||}}\color{#a8ff60}{\texttt{ sudo systemctl}}\color{#eeeeee}{\texttt{ reload}}\color{#a8ff60}{\texttt{ ssh}}\color{#eeeeee}{\texttt{ }}\color{#ff73fd}{\backslash}\\[4pt]
@@ -355,9 +355,9 @@ an off-host disaster-recovery copy; protect and copy important backups separatel
 ## Testing and CI
 
 ```math
-\bbox[#000000,12pt,border:1px solid #4f4f4f]{\begin{array}{l}
-\color{#bbbbbb}{\texttt{# Run the local test suite}}\\[4pt]
-\color{#a8ff60}{\texttt{bash}}\color{#eeeeee}{\texttt{ tests/run_tests.sh}}
+\boxed{\begin{array}{l}
+\color{#bbbbbb}{\texttt{\# Run the local test suite}}\\[4pt]
+\color{#a8ff60}{\texttt{bash}}\color{#eeeeee}{\texttt{ tests/run\_tests.sh}}
 \end{array}}
 ```
 
